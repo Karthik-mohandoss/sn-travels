@@ -72,6 +72,30 @@ $distance = isset($_GET['distance']) ? htmlspecialchars($_GET['distance']) : '';
 
       gtag('config', 'AW-18445888475');
     </script>
+    <script>
+      gtag('config', 'AW-18445888475/l3lvCJ7x3K4dENvX19tE', {
+        'phone_conversion_number': '90805 73379'
+      });
+    </script>
+
+    <!-- Event snippet for Click to call conversion page
+    In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
+    <script>
+    function gtag_report_conversion(url) {
+      var callback = function () {
+        if (typeof(url) != 'undefined') {
+          window.location = url;
+        }
+      };
+      gtag('event', 'conversion', {
+          'send_to': 'AW-18445888475/FCMLCJny3K4dENvX19tE',
+          'value': 1.0,
+          'currency': 'INR',
+          'event_callback': callback
+      });
+      return false;
+    }
+    </script>
 </head>
 <body>
     <header class="header" style="background: #ffffff; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
@@ -80,7 +104,7 @@ $distance = isset($_GET['distance']) ? htmlspecialchars($_GET['distance']) : '';
                 <img src="logo.png" alt="SN Travels Logo" class="brand-logo">
             </a>
             <div class="header-actions">
-                <a href="tel:+919080573379" class="btn btn-outline"><i class="fas fa-phone"></i> +91 90805 73379</a>
+                <a href="tel:+919080573379" onclick="return gtag_report_conversion('tel:+919080573379');" class="btn btn-outline"><i class="fas fa-phone"></i> +91 90805 73379</a>
             </div>
         </div>
     </header>
@@ -154,7 +178,7 @@ $distance = isset($_GET['distance']) ? htmlspecialchars($_GET['distance']) : '';
                             <div class="fc-icon"><i class="fas fa-phone"></i></div>
                             <div class="fc-text">
                                 <h4>Call or WhatsApp</h4>
-                                <p>+91 90805 73379</p>
+                                <p><a href="tel:+919080573379" onclick="return gtag_report_conversion('tel:+919080573379');" style="color: inherit; text-decoration: none;">+91 90805 73379</a></p>
                             </div>
                         </div>
                     </div>

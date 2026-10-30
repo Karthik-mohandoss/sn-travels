@@ -116,6 +116,11 @@ $waUrl = "https://wa.me/" . $waNumber . "?text=" . urlencode($waText);
 
       gtag('config', 'AW-18445888475');
     </script>
+    <script>
+      gtag('config', 'AW-18445888475/l3lvCJ7x3K4dENvX19tE', {
+        'phone_conversion_number': '90805 73379'
+      });
+    </script>
 </head>
 <body>
     <div class="redirect-box">
