@@ -72,6 +72,7 @@ $distance = isset($_GET['distance']) ? htmlspecialchars($_GET['distance']) : '';
       gtag('js', new Date());
 
       gtag('config', 'AW-18445888475');
+      gtag('config', 'AW-18654454462');
     </script>
     <script>
       gtag('config', 'AW-18445888475/l3lvCJ7x3K4dENvX19tE', {

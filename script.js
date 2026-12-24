@@ -143,14 +143,27 @@ document.addEventListener('DOMContentLoaded', () => {
                     submitBtn.innerText = 'Processing...';
                 }
 
-                // Fire Google Ads Conversion Event
+                // Fire Google Ads Conversion Events
                 if (typeof gtag === 'function') {
+                    let pendingCallbacks = 2;
+                    const onConversionDone = () => {
+                        pendingCallbacks--;
+                        if (pendingCallbacks <= 0) {
+                            doSubmit();
+                        }
+                    };
                     gtag('event', 'conversion', {
                         'send_to': 'AW-18445888475/Kt08CLS75YAdENvX19tE',
-                        'event_callback': doSubmit
+                        'event_callback': onConversionDone
                     });
-                    // Fallback after 400ms in case gtag callback is delayed or blocked
-                    setTimeout(doSubmit, 400);
+                    gtag('event', 'conversion', {
+                        'send_to': 'AW-18654454462/zIR7CNKR69MdEL7Fkb9F',
+                        'value': 1.0,
+                        'currency': 'INR',
+                        'event_callback': onConversionDone
+                    });
+                    // Fallback after 500ms in case gtag callback is delayed or blocked
+                    setTimeout(doSubmit, 500);
                 } else {
                     doSubmit();
                 }
