@@ -107,7 +107,8 @@ $waUrl = "https://wa.me/" . $waNumber . "?text=" . urlencode($waText);
             }, 1000); // 1 second delay for visual feedback
         };
     </script>
-    <!-- Google tag (gtag.js) -->
+    <!-- Google tag (gtag.js / GTM) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NWKC7FWJ"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18445888475"></script>
     <script>
       window.dataLayer = window.dataLayer || [];

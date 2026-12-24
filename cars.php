@@ -81,7 +81,8 @@ $dropoff = isset($_GET['dropoff']) ? htmlspecialchars($_GET['dropoff']) : '';
         }
         #loading { text-align: center; padding: 50px; font-size: 1.2rem; color: var(--primary); }
     </style>
-    <!-- Google tag (gtag.js) -->
+    <!-- Google tag (gtag.js / GTM) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NWKC7FWJ"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18445888475"></script>
     <script>
       window.dataLayer = window.dataLayer || [];

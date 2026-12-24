@@ -63,7 +63,8 @@ $distance = isset($_GET['distance']) ? htmlspecialchars($_GET['distance']) : '';
         }
         .submit-btn:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255,183,3,0.3); }
     </style>
-    <!-- Google tag (gtag.js) -->
+    <!-- Google tag (gtag.js / GTM) -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NWKC7FWJ"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18445888475"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
