@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /lead.php
+Disallow: /confirm.php
+Disallow: /cars_ref.php
+
+Sitemap: https://sn-travels.in/sitemap.xml

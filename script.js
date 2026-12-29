@@ -97,12 +97,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (closeBtn) closeBtn.addEventListener('click', (e) => { e.preventDefault(); closeModal(); });
     if (modal) modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
 
-    // Open modal from Fleet buttons
+    // Open modal from Fleet buttons (skip direct tel: links like Tempo Traveller)
     const selectBtns = document.querySelectorAll('.fleet-card .btn-primary');
     selectBtns.forEach(btn => {
+        if ((btn.getAttribute('href') || '').startsWith('tel:')) return;
         btn.addEventListener('click', (e) => {
             e.preventDefault();
-            const title = e.target.closest('.fleet-content').querySelector('.fleet-title').textContent;
+            const title = e.currentTarget.closest('.fleet-content').querySelector('.fleet-title').textContent;
             openModal(title);
         });
     });
@@ -112,8 +113,32 @@ document.addEventListener('DOMContentLoaded', () => {
     serviceBtns.forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
-            const title = e.target.closest('.service-card').querySelector('.service-title').textContent;
+            const title = e.currentTarget.closest('.service-card').querySelector('.service-title').textContent;
             openModal(title);
+        });
+    });
+
+    // Pre-fill Hero Booking Form from Popular Routes cards
+    const routeBtns = document.querySelectorAll('.route-book-btn');
+    routeBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const fromVal = btn.getAttribute('data-from');
+            const toVal = btn.getAttribute('data-to');
+            const pickupInput = document.getElementById('pickup');
+            const dropoffInput = document.getElementById('dropoff');
+            const mobileInput = document.getElementById('mobile');
+
+            if (pickupInput && fromVal) pickupInput.value = fromVal;
+            if (dropoffInput && toVal) dropoffInput.value = toVal;
+
+            const bookingCard = document.querySelector('.booking-card');
+            if (bookingCard) {
+                bookingCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            if (mobileInput) {
+                setTimeout(() => mobileInput.focus(), 350);
+            }
         });
     });
 
